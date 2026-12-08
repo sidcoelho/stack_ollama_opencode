@@ -12,7 +12,13 @@ RUN apk add --no-cache \
     libstdc++ \
     poppler-utils \
     git \
-    ripgrep
+    ripgrep \
+    nodejs \
+    npm
+
+# Atualiza o npm para a última versão (o npx acompanha o npm)
+RUN npm install -g npm@latest && \
+    npm cache clean --force
 
 # Faz o build falhar se qualquer parte de um pipe falhar
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
